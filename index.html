@@ -960,8 +960,8 @@
   }
 
   /* ---------- period control ---------- */
-  var current = "p11";
-  var ORDER = ["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10","p11","all"];
+  var current = "p10";
+  var ORDER = ["p1","p2","p3","p4","p5","p6","p7","p8","p9","p10","all"];
 
   var WEEKS = [
     { id:"p1",  ix:"w1",  dates:"29.09 – 04.10", from:"29.09.2026", to:"04.10.2026", leads:9,  cl:4,  text:"w1 29.09 04.10 29-4.10" },
@@ -974,7 +974,6 @@
     { id:"p8",  ix:"w8",  dates:"16.11 – 22.11", from:"16.11.2026", to:"22.11.2026", leads:21, cl:1,  text:"w8 16.11 22.11 16-22.11" },
     { id:"p9",  ix:"w9",  dates:"23.11 – 29.11", from:"23.11.2026", to:"29.11.2026", leads:12, cl:0,  text:"w9 23.11 29.11 23-29.11" },
     { id:"p10", ix:"w10", dates:"30.11 – 06.12", from:"30.11.2026", to:"06.12.2026", leads:20, cl:3,  text:"w10 30.11 06.12 30.11-06.12" },
-    { id:"p11", ix:"w11", dates:"07.12",        from:"07.12.2026", to:"07.12.2026", leads:3,  cl:1,  text:"w11 07.12 7.12 декабрь" },
     { id:"all", ix:"∑", dates:"29.09 – 07.12", from:"29.09.2026", to:"07.12.2026", leads:204, cl:31, text:"∑ итого 29.09 07.12 весь весь период" }
   ];
   var MONTHS = [
@@ -1348,7 +1347,7 @@
   var ptMode = document.getElementById("ptMode");
   var ptIx = document.getElementById("ptIx");
   var ptLabel = document.getElementById("ptLabel");
-  var pickState = { mode:"week", currentId:"p11", query:"" };
+  var pickState = { mode:"week", currentId:"p10", query:"" };
 
   function pickItems(){
     return pickState.mode === "week" ? WEEKS : MONTHS;
@@ -1467,7 +1466,7 @@
   }
 
   /* ---------- init ---------- */
-  setPeriod("p11");
+  setPeriod("p10");
   updateChip();
 })();
 </script>
