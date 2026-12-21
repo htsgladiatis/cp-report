@@ -1191,7 +1191,7 @@
     Array.prototype.forEach.call(table.tBodies[0].rows, function(tr){
       var cells = Array.prototype.slice.call(tr.cells), map = {};
       cells.slice(1).forEach(function(td){ map[td.getAttribute("data-col")] = td.outerHTML; });
-      T2.rows.push({ cls: tr.className, first: cells[0].outerHTML, map: map });
+      T2.rows.push({ cls: tr.className, first: cells[0].outerHTML, label: cells[0].textContent.trim(), map: map });
     });
   }
   function windowCols(){
@@ -1201,6 +1201,41 @@
     var i = ids.indexOf(current);
     if(i < 0) return ids.slice(-4);
     return ids.slice(Math.max(0, i - 3), i + 1);
+  }
+  var S2_FIELD = {
+    "Лиды всего": "leads",
+    "заявки (формы)": "forms",
+    "звонки Директ": "calls",
+    "Директ — формы": "forms",
+    "Директ — звонки": "calls",
+    "не-Директ (исходящий вызов)": null,
+    "лиды без источника": "other",
+    "ЦЛ Директ": null,
+    "ЦЛ не-Директ": null,
+    "CPL Директ, ₽": null,
+    "Стоимость ЦЛ Директ, ₽": null,
+    "Целевые лиды (ЦЛ)": "cl",
+    "Конверсия лид → ЦЛ": "convCL",
+    "Расход Директа, ₽": "spend",
+    "Клики": "clicks",
+    "Показы": "impr",
+    "CTR": "ctr",
+    "CPC, ₽": "cpc",
+    "Стоимость лида (CPL), ₽": "cpl",
+    "Стоимость целевого лида, ₽": "clCost",
+    "Конверсия клик → лид": "clickLead",
+    "Конверсия клик → ЦЛ": "clickCL"
+  };
+  function s2Fmt(field, v){
+    if(v === null || v === undefined) return "—";
+    switch(field){
+      case "convCL": case "clickLead": case "clickCL": return fmtPct1(v);
+      case "ctr": case "bounce": return fmtPct2(v);
+      case "spend": return fmtRub2(v);
+      case "cpl": case "clCost": case "cpc": return fmtInt(v);
+      case "depth": return String(v);
+      default: return fmtInt(v);
+    }
   }
   function rebuildTable2(){
     if(!T2) cacheTable2();
@@ -1215,7 +1250,14 @@
     var body = [];
     T2.rows.forEach(function(r){
       var cells = [r.first];
-      cols.forEach(function(id){ cells.push(r.map[id] || '<td class="num">—</td>'); });
+      cols.forEach(function(id){
+        var v = r.map[id];
+        if(!v && isMonthId(id)){
+          var field = S2_FIELD[r.label];
+          v = field ? '<td class="num">' + s2Fmt(field, P[id][field]) + "</td>" : '<td class="num">—</td>';
+        }
+        cells.push(v || '<td class="num">—</td>');
+      });
       body.push('<tr class="' + r.cls + '">' + cells.join("") + "</tr>");
     });
     table.tBodies[0].innerHTML = body.join("");
