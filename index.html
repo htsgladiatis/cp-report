@@ -370,6 +370,7 @@
         </div>
       </div>
         <button id="planBtn" class="nav-plan" type="button" title="Медиаплан 2026: сентябрь, октябрь, ноябрь">план ↗</button>
+        <button id="jpBtn" class="nav-plan" type="button" title="Воронка j-person.ru, 02–16.12.2026">j-person ↗</button>
         <button id="printBtn" class="nav-print" type="button" title="Печать или сохранение в PDF">Сохранить в PDF</button>
       </div>
     </div>
@@ -1409,6 +1410,8 @@
   if(printBtn){ printBtn.addEventListener("click", function(){ window.print(); }); }
   var planBtn = document.getElementById("planBtn");
   if(planBtn){ planBtn.addEventListener("click", function(){ location.href = "media-plan-november-2026.html"; }); }
+  var jpBtn = document.getElementById("jpBtn");
+  if(jpBtn){ jpBtn.addEventListener("click", function(){ location.href = "j-person.html"; }); }
 
   /* ---------- period picker (weeks | months) ---------- */
   var trigger = document.getElementById("periodTrigger");
